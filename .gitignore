@@ -1,0 +1,4 @@
+/cmdscape
+/tmp/
+*.out
+.DS_Store
