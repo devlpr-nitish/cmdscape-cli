@@ -96,7 +96,7 @@ func runRecord(cmd *cobra.Command, args []string) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	if _, err := syncer.Flush(ctx, st, client, cfg.Token, 50, 1); err != nil {
+	if _, err := syncer.Flush(ctx, st, client, cfg.Token, 50, 0); err != nil {
 		debugf("immediate sync: %v", err)
 	}
 	return nil

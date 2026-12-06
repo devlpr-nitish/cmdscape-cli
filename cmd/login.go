@@ -9,6 +9,7 @@ import (
 	"github.com/devlpr-nitish/cmdscape-cli/internal/api"
 	"github.com/devlpr-nitish/cmdscape-cli/internal/config"
 	"github.com/devlpr-nitish/cmdscape-cli/internal/prompt"
+	"github.com/devlpr-nitish/cmdscape-cli/internal/service"
 	"github.com/devlpr-nitish/cmdscape-cli/internal/shell"
 	"github.com/spf13/cobra"
 )
@@ -76,5 +77,26 @@ func runLogin(cmd *cobra.Command, args []string) error {
 
 	fmt.Printf("Logged in as @%s (device: %s, shell: %s)\n",
 		data.User.Username, data.Device.DeviceName, data.Device.ShellType)
+
+	setupAutomaticSync()
+
 	return nil
+}
+
+// setupAutomaticSync installs the shell hook that records commands and the
+// background agent that drains the offline queue. Failures are non-fatal: the
+// user is still logged in and can sync manually.
+func setupAutomaticSync() {
+	shellName := shell.ShellType()
+	if rcPath, added, err := installIntegration(shellName); err != nil {
+		debugf("install shell integration: %v", err)
+	} else if added {
+		fmt.Printf("Enabled command capture in %s. Restart your shell or run `source %s`.\n", rcPath, rcPath)
+	}
+
+	if err := service.Install(); err != nil {
+		debugf("install background sync agent: %v", err)
+	} else {
+		fmt.Println("Background sync agent installed; queued commands will upload automatically.")
+	}
 }
