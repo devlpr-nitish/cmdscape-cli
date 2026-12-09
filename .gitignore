@@ -7,3 +7,7 @@
 npm/vendor/
 npm/*.tgz
 dist/
+npm/.npmrc
+package-lock.json
+npm/archive-*/
+archive-*/
