@@ -1,0 +1,38 @@
+version: 2
+
+project_name: cmdscape
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: cmdscape
+    main: .
+    binary: cmdscape
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+
+archives:
+  - id: binaries
+    format: binary
+    name_template: "cmdscape_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: checksums.txt
+
+release:
+  github:
+    owner: devlpr-nitish
+    name: cmdscape-cli
+  draft: false
+  prerelease: auto

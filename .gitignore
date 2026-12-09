@@ -2,3 +2,8 @@
 /tmp/
 *.out
 .DS_Store
+
+/node_modules/
+npm/vendor/
+npm/*.tgz
+dist/
