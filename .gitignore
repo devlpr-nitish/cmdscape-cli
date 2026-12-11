@@ -11,3 +11,4 @@ npm/.npmrc
 package-lock.json
 npm/archive-*/
 archive-*/
+/cmdscape-cli

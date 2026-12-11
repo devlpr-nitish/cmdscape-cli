@@ -39,6 +39,18 @@ Make sure `$(go env GOPATH)/bin` (usually `~/go/bin`) is on your `PATH`.
 > Note: `go install .` names the binary `cmdscape-cli` (from the module path), so
 > the explicit `-o .../cmdscape` form above is recommended.
 
+### Build release binaries
+
+To build the cross-platform binaries used for GitHub Releases (into `./dist`),
+run the included script:
+
+```bash
+./build.sh
+```
+
+This produces `dist/cmdscape_<os>_<arch>` for macOS, Linux, and Windows
+(amd64 and arm64).
+
 ### Prebuilt binaries
 
 Grab the binary for your platform from the

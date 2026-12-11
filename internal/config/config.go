@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	DefaultAPIURL = "http://localhost:8080"
+	DefaultAPIURL = "https://cmdscape.onrender.com"
 	appDirName    = "cmdscape"
 	fileName      = "config.json"
 )

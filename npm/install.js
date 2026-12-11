@@ -4,7 +4,6 @@ const https = require("node:https");
 const { URL } = require("node:url");
 
 const REPO = "devlpr-nitish/cmdscape-cli";
-const pkg = require("./package.json");
 
 const platformMap = { darwin: "darwin", linux: "linux", win32: "windows" };
 const archMap = { x64: "amd64", arm64: "arm64" };
@@ -26,7 +25,7 @@ if (!os || !arch) {
 }
 
 const ext = os === "windows" ? ".exe" : "";
-const base = `https://github.com/${REPO}/releases/download/v${pkg.version}`;
+const base = `https://github.com/${REPO}/releases/latest/download`;
 const candidates = [
   `${base}/cmdscape_${os}_${arch}${ext}`,
   `${base}/cmdscape_${os}_${arch}`,
